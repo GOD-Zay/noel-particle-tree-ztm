@@ -58,7 +58,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg-to
   letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.75);min-height:1.5em;transition:opacity .5s}
 
 /* Floating Bottom Quick Bar */
-.dock{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);
+.dock{position:fixed;left:50%;bottom:max(30px,calc(env(safe-area-inset-bottom) + 24px));transform:translateX(-50%);
   display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;
   background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45);z-index:20;
@@ -113,9 +113,14 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg-to
 .polaroid p{margin:12px 0 0;font-size:14px;font-family:"Georgia","Songti SC",serif;color:#333}
 
 /* Subtle Hint & Toast */
-.hint-tip{position:fixed;left:50%;bottom:max(72px,calc(env(safe-area-inset-bottom) + 56px));
+.hint-tip{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 74px));
   transform:translateX(-50%);font-size:12px;color:rgba(230,240,255,.5);pointer-events:none;
   white-space:nowrap;z-index:8;transition:opacity 1s}
+.icp-footer{position:fixed;left:0;right:0;bottom:max(5px,env(safe-area-inset-bottom));
+  text-align:center;z-index:15;pointer-events:none}
+.icp-footer a{pointer-events:auto;font-size:11px;letter-spacing:.04em;
+  color:rgba(225,235,255,.42);text-decoration:none;transition:color .2s}
+.icp-footer a:hover{color:rgba(255,255,255,.82);text-decoration:underline}
 .toast{position:fixed;top:max(96px,calc(env(safe-area-inset-top) + 74px));left:50%;
   transform:translate(-50%,-10px);padding:8px 16px;border-radius:999px;background:rgba(18,26,52,.9);
   border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;opacity:0;pointer-events:none;
@@ -187,6 +192,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg-to
 </div>
 
 <div class="toast" id="toast"></div>
+
+<footer class="icp-footer">
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026116389号</a>
+</footer>
 
 <script>
 (() => {
