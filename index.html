@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050814">
-<title>Merry Christmas · 3D 粒子圣诞树</title>
+<title>Zay的个人工具网站 · 3D 粒子圣诞树</title>
 <style>
 :root{
   --bg-top:#040713;--bg-mid:#091229;--bg-bot:#111c3a;
@@ -18,9 +18,31 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg-to
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #scene:active{cursor:grabbing}
 
+/* Top-Left Site Brand */
+.site-brand{position:fixed;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));
+  z-index:15;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
+.site-brand-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);flex:none;transition:all .5s ease}
+.site-brand-text{font-size:clamp(12.5px,1.6vw,14.5px);font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(120deg,#fff7dc 0%,#f8d483 55%,#fff3c4 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(248,212,131,.35));transition:all .5s ease}
+.theme-silver .site-brand-dot{background:var(--ice);box-shadow:0 0 10px var(--ice)}
+.theme-silver .site-brand-text{background:linear-gradient(120deg,#ffffff 0%,#9be7ff 55%,#e9fbff 100%);
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(155,231,255,.4))}
+.theme-rose .site-brand-dot{background:var(--rose);box-shadow:0 0 10px var(--rose)}
+.theme-rose .site-brand-text{background:linear-gradient(120deg,#fff2f7 0%,#ffb1d1 55%,#ffe2ee 100%);
+  -webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(255,158,199,.4))}
+
 /* Top Greeting Overlay */
 .hero{position:fixed;top:max(22px,env(safe-area-inset-top));left:0;right:0;text-align:center;
   pointer-events:none;z-index:10;padding:0 18px}
+@media(max-width:680px){
+  .site-brand{top:max(12px,env(safe-area-inset-top));left:12px;padding:5px 11px}
+  .hero{top:max(54px,calc(env(safe-area-inset-top) + 46px))}
+}
 .hero-title{margin:0;font-family:"Georgia","Times New Roman","Songti SC",serif;
   font-size:clamp(28px,5.4vw,54px);font-weight:700;letter-spacing:.06em;
   background:linear-gradient(120deg,#fff7dc 0%,#f8d483 45%,#fff3c4 75%,#f2b66d 100%);
@@ -103,6 +125,11 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg-to
 </head>
 <body class="theme-gold">
 <canvas id="scene"></canvas>
+
+<div class="site-brand" aria-label="网站名称">
+  <span class="site-brand-dot"></span>
+  <span class="site-brand-text">Zay的个人工具网站</span>
+</div>
 
 <header class="hero">
   <h1 class="hero-title" id="heroTitle">Merry Christmas</h1>
